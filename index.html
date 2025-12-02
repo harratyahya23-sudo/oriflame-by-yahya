@@ -1,0 +1,95 @@
+OriflameClone/
+│
+├─ index.html        ← Home page b grid dyal produits
+├─ about.html        ← About page
+├─ contact.html      ← Contact page + numero
+├─ css/
+│   └─ style.css     ← CSS styling
+├─ js/
+│   └─ script.js     ← JS interactions
+└─ images/           ← Tous les images dyal produits
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique Otaman</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Boutique Otaman</h1>
+    <p>📞 Pour commander: <strong>0688718777</strong></p>
+  </header>
+
+  <div class="products">
+    <!-- Exemple produit -->
+    <div class="product-card">
+      <img src="images/product1.jpg" alt="Lotion Corps">
+      <h3>Lotion Corps Douceur</h3>
+      <p>Prix: 150 DH</p>
+      <button>Ajouter au panier</button>
+    </div>
+    <!-- répéter 50 produit -->
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f8f8f8;
+}
+
+header {
+  background: #ff6f61;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+header p {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+button {
+  background-color: #ff6f61;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+const buttons = document.querySelectorAll('button');
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    alert('Produit ajouté au panier!');
+  });
+});
